@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tailwind v4 Theme Configuration
+   ============================================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border-clr);
+  --color-card: var(--card);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+}
+
+/* ============================================================
+   CSS Custom Properties — Premium Dark Theme
+   ============================================================ */
+:root {
+  --background: #050816;
+  --foreground: #e4e4ef;
+  --surface: rgba(10, 12, 30, 0.4);
+  --surface-hover: rgba(15, 18, 45, 0.6);
+  --accent: #00f2fe; /* Neon Cyan */
+  --accent-light: #4facfe; /* Electric Blue */
+  --accent-secondary: #7f56d9; /* Deep Purple */
+  --muted: #8fa0dd;
+  --border-clr: rgba(0, 242, 254, 0.12);
+  --card: rgba(8, 10, 28, 0.55);
+  
+  --glow: rgba(0, 242, 254, 0.25);
+  --glow-secondary: rgba(127, 86, 217, 0.2);
+}
+
+/* ============================================================
+   Global Styles
+   ============================================================ */
+* {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #03050f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-light) 0%, var(--accent-secondary) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-space-grotesk), var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--accent-secondary);
+  color: #fff;
+}
+
+/* ============================================================
+   Futuristic Glassmorphism & Cards
+   ============================================================ */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-clr);
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 242, 254, 0.08);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 242, 254, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 242, 254, 0.1), 0 0 0 1px rgba(0, 242, 254, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   Spotlight Hover Effect
+   ============================================================ */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--x, 0px) var(--y, 0px),
+    rgba(0, 242, 254, 0.12),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+
+.spotlight-card:hover .spotlight-glow {
+  opacity: 1;
+}
+
+/* ============================================================
+   Glowing Borders and Gradients
+   ============================================================ */
+.glow-text {
+  text-shadow: 0 0 20px rgba(0, 242, 254, 0.4), 0 0 40px rgba(127, 86, 217, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 50%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border-animated {
+  position: relative;
+  border-radius: 20px;
+}
+
+.gradient-border-animated::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 21px;
+  padding: 1.5px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-secondary) 30%,
+    var(--accent-light) 70%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  animation: shimmer 4s linear infinite;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.gradient-border-animated:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  color: #03050f;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.45), 0 4px 12px rgba(127, 86, 217, 0.25);
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: rgba(10, 12, 30, 0.6);
+  color: var(--foreground);
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: 1px solid var(--border-clr);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: rgba(0, 242, 254, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.15);
+}
+
+/* ============================================================
+   Animations & Holograms
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+
+@keyframes rotate-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-counter-clockwise {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6s ease-in-out infinite;
+}
+
+.hologram-ring-1 {
+  animation: rotate-clockwise 15s linear infinite;
+}
+
+.hologram-ring-2 {
+  animation: rotate-counter-clockwise 20s linear infinite;
+}
+
+.hologram-ring-3 {
+  animation: rotate-clockwise 30s linear infinite;
+}
+
+/* Scanline Hologram Glitch */
+.hologram-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 242, 254, 0.06) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hologram-container::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 242, 254, 0.2),
+    transparent
+  );
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* ============================================================
+   Custom Cursor & Glow follow
+   ============================================================ */
+.custom-cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 242, 254, 0.05) 0%,
+    rgba(127, 86, 217, 0.03) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.custom-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent-light);
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(0, 242, 254, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.2s;
+}
+
+.custom-cursor-ring.hovering {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: rgba(0, 242, 254, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+@media (max-width: 768px), (hover: none) {
+  .custom-cursor, .custom-cursor-ring, .custom-cursor-glow {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Skills Custom 3D tilt Card
+   ============================================================ */
+.skill-card-container {
+  perspective: 1000px;
+}
+
+.skill-card {
+  transform-style: preserve-3d;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.skill-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: radial-gradient(
+    250px circle at var(--x, 0px) var(--y, 0px),
+    rgba(0, 242, 254, 0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-card:hover .skill-card-glow {
+  opacity: 1;
+}
+
+/* ============================================================
+   Timeline layout
+   ============================================================ */
+.timeline-item-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent) 0%, var(--accent-secondary) 100%);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+/* Section styling */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 10rem 2rem;
+  }
+}
